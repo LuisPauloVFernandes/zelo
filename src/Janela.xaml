@@ -1,0 +1,1054 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Zelo" Width="1060" Height="820" MinWidth="780" MinHeight="700"
+        WindowStartupLocation="CenterScreen" Language="pt-PT" UseLayoutRounding="True"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14"
+        Background="{DynamicResource Fundo}" Foreground="{DynamicResource Texto}"
+        TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <FontFamily x:Key="Icones">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+    <BooleanToVisibilityConverter x:Key="Visivel"/>
+
+    <Style x:Key="Foco">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Rectangle Margin="-3" RadiusX="7" RadiusY="7" StrokeThickness="2" Stroke="{DynamicResource Acento}"/>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Titulo" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI"/>
+      <Setter Property="FontSize" Value="28"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Introducao" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource Secundario}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="MaxWidth" Value="620"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="Margin" Value="0,4,0,20"/>
+    </Style>
+    <Style x:Key="Seccao" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+    <Style x:Key="Nota" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource Secundario}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Icone" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Icones}"/>
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
+    </Style>
+    <Style x:Key="Painel" TargetType="Border">
+      <Setter Property="Background" Value="{DynamicResource Painel}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Linha}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+      <Setter Property="Background" Value="{DynamicResource Painel}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Contorno}"/>
+      <Setter Property="Padding" Value="14,7"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="5" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.86"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.7"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Principal" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{DynamicResource Acento}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Acento}"/>
+      <Setter Property="Foreground" Value="{DynamicResource TextoAcento}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="Discreto" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Padding" Value="12,7"/>
+    </Style>
+
+    <Style x:Key="Menu" TargetType="RadioButton">
+      <Setter Property="GroupName" Value="menu"/>
+      <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,0,2"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="Transparent" CornerRadius="5" Padding="12,6">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="i" Style="{StaticResource Icone}" Text="{TemplateBinding Tag}" Width="28"/>
+                <ContentPresenter VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Realce}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource AcentoSuave}"/>
+                <Setter TargetName="i" Property="Foreground" Value="{DynamicResource Acento}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="GrupoMenu" TargetType="TextBlock" BasedOn="{StaticResource Nota}">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Margin" Value="12,10,0,3"/>
+    </Style>
+
+    <Style x:Key="Escolha" TargetType="RadioButton">
+      <Setter Property="GroupName" Value="modo"/>
+      <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="{DynamicResource Painel}" BorderBrush="{DynamicResource Contorno}" BorderThickness="1" CornerRadius="5" Padding="14,7" MinHeight="34">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Realce}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource AcentoSuave}"/>
+                <Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Acento}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid x:Name="g" Background="Transparent">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border x:Name="b" Width="20" Height="20" CornerRadius="4" BorderThickness="1.5" BorderBrush="{DynamicResource Contorno}" Background="Transparent" VerticalAlignment="Center">
+                <TextBlock x:Name="v" FontFamily="{StaticResource Icones}" Text="&#xE73E;" FontSize="13" Foreground="{DynamicResource TextoAcento}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
+              </Border>
+              <ContentPresenter Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource Acento}"/>
+                <Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Acento}"/>
+                <Setter TargetName="v" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Interruptor" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Border x:Name="b" Width="42" Height="22" CornerRadius="11" BorderThickness="1.5" BorderBrush="{DynamicResource Contorno}" Background="Transparent">
+              <Ellipse x:Name="e" Width="12" Height="12" Margin="4,0" HorizontalAlignment="Left" Fill="{DynamicResource Secundario}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource Acento}"/>
+                <Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Acento}"/>
+                <Setter TargetName="e" Property="Fill" Value="{DynamicResource TextoAcento}"/>
+                <Setter TargetName="e" Property="HorizontalAlignment" Value="Right"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="TextBox">
+      <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+      <Setter Property="CaretBrush" Value="{DynamicResource Texto}"/>
+      <Setter Property="SelectionBrush" Value="{DynamicResource Acento}"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="b" Background="{DynamicResource Painel}" BorderBrush="{DynamicResource Contorno}" BorderThickness="1" CornerRadius="5" Padding="10,0">
+              <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" Focusable="False"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Acento}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ProgressBar">
+      <Setter Property="Height" Value="6"/>
+      <Setter Property="Foreground" Value="{DynamicResource Acento}"/>
+      <Setter Property="Background" Value="{DynamicResource Linha}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ProgressBar">
+            <Grid>
+              <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="3"/>
+              <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" CornerRadius="3" HorizontalAlignment="Left"/>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="12"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid Background="Transparent">
+              <Track x:Name="PART_Track" IsDirectionReversed="True">
+                <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/></Track.DecreaseRepeatButton>
+                <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton>
+                <Track.Thumb>
+                  <Thumb MinHeight="32">
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Border Background="Transparent"><Border Width="6" CornerRadius="3" Background="{DynamicResource Contorno}"/></Border>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Pagina" TargetType="ScrollViewer">
+      <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+      <Setter Property="Visibility" Value="Collapsed"/>
+      <Setter Property="Focusable" Value="False"/>
+    </Style>
+    <Style TargetType="ItemsControl"><Setter Property="Focusable" Value="False"/></Style>
+
+    <!-- Linha de lista: separador por cima, exceto na primeira -->
+    <Style x:Key="LinhaLista" TargetType="Border">
+      <Setter Property="BorderBrush" Value="{DynamicResource Linha}"/>
+      <Setter Property="BorderThickness" Value="0,1,0,0"/>
+      <Setter Property="Padding" Value="18,13"/>
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding RelativeSource={RelativeSource PreviousData}}" Value="{x:Null}">
+          <Setter Property="BorderThickness" Value="0"/>
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="EstadoLinha" TargetType="TextBlock" BasedOn="{StaticResource Nota}">
+      <Setter Property="Foreground" Value="{DynamicResource Aviso}"/>
+      <Setter Property="Margin" Value="0,3,0,0"/>
+      <Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid x:Name="Principal">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="212"/><ColumnDefinition/></Grid.ColumnDefinitions>
+
+      <Border Background="{DynamicResource Barra}">
+        <DockPanel Margin="12,20,12,12">
+          <StackPanel DockPanel.Dock="Top" Margin="12,0,0,22">
+            <TextBlock Text="Zelo" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource Acento}"/>
+            <TextBlock Text="Cuidar do seu Windows" Style="{StaticResource Nota}"/>
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Bottom">
+            <Button x:Name="BtTema" Style="{StaticResource Discreto}" HorizontalAlignment="Stretch"/>
+            <TextBlock x:Name="TxVersao" Style="{StaticResource Nota}" Margin="12,6,0,0"/>
+          </StackPanel>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel x:Name="Menu">
+              <RadioButton x:Name="MnInicio" Style="{StaticResource Menu}" Tag="&#xE80F;" Content="Início"/>
+              <TextBlock Text="Verificar" Style="{StaticResource GrupoMenu}"/>
+              <RadioButton x:Name="MnDesempenho" Style="{StaticResource Menu}" Tag="&#xE9D9;" Content="Desempenho"/>
+              <RadioButton x:Name="MnDiagnostico" Style="{StaticResource Menu}" Tag="&#xE721;" Content="Diagnóstico"/>
+              <TextBlock Text="Melhorar" Style="{StaticResource GrupoMenu}"/>
+              <RadioButton x:Name="MnArranque" Style="{StaticResource Menu}" Tag="&#xE7E8;" Content="Arranque"/>
+              <RadioButton x:Name="MnLimpeza" Style="{StaticResource Menu}" Tag="&#xE74D;" Content="Limpeza"/>
+              <RadioButton x:Name="MnProgramas" Style="{StaticResource Menu}" Tag="&#xE71D;" Content="Programas"/>
+              <RadioButton x:Name="MnFicheiros" Style="{StaticResource Menu}" Tag="&#xE8B7;" Content="Ficheiros"/>
+              <TextBlock Text="Manter" Style="{StaticResource GrupoMenu}"/>
+              <RadioButton x:Name="MnAtualizacoes" Style="{StaticResource Menu}" Tag="&#xE896;" Content="Atualizações"/>
+              <RadioButton x:Name="MnReparacao" Style="{StaticResource Menu}" Tag="&#xE90F;" Content="Reparação"/>
+              <RadioButton x:Name="MnSistema" Style="{StaticResource Menu}" Tag="&#xE950;" Content="Registo e sistema"/>
+              <TextBlock Text="Proteger" Style="{StaticResource GrupoMenu}"/>
+              <RadioButton x:Name="MnFirewall" Style="{StaticResource Menu}" Tag="&#xEA18;" Content="Firewall"/>
+              <RadioButton x:Name="MnPrivacidade" Style="{StaticResource Menu}" Tag="&#xE72E;" Content="Privacidade"/>
+              <TextBlock Text="Consultar" Style="{StaticResource GrupoMenu}"/>
+              <RadioButton x:Name="MnPC" Style="{StaticResource Menu}" Tag="&#xE7F4;" Content="O meu PC"/>
+              <RadioButton x:Name="MnHistorico" Style="{StaticResource Menu}" Tag="&#xE81C;" Content="Histórico"/>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+
+      <Grid Grid.Column="1">
+
+        <ScrollViewer x:Name="PgInicio" Style="{StaticResource Pagina}">
+          <StackPanel Margin="32,28,32,32" MaxWidth="860">
+            <TextBlock Text="O seu computador" Style="{StaticResource Titulo}"/>
+            <TextBlock x:Name="TxResumoPC" Style="{StaticResource Introducao}" Text="A ler informações…"/>
+            <Border Style="{StaticResource Painel}" Padding="18,16" Margin="0,0,0,28">
+              <DockPanel>
+                <Grid Width="96" Height="96" Margin="0,0,20,0">
+                  <Ellipse Stroke="{DynamicResource Linha}" StrokeThickness="8"/>
+                  <Path x:Name="ArcoInicio" StrokeThickness="8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                  <TextBlock x:Name="TxPontosInicio" Text="…" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="30" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Grid>
+                <Button x:Name="IrDesempenho" DockPanel.Dock="Right" Content="Ver recomendações" Margin="16,0,0,0"/>
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="Pontuação do PC, de 0 a 100" Style="{StaticResource Nota}"/>
+                  <TextBlock x:Name="TxNivelInicio" Text="A avaliar…" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2"/>
+                  <TextBlock x:Name="TxPorqueInicio" Style="{StaticResource Nota}"/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <TextBlock Text="Espaço em disco" Style="{StaticResource Seccao}"/>
+            <Border Style="{StaticResource Painel}">
+              <ItemsControl x:Name="LsUnidades">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Style="{StaticResource LinhaLista}">
+                      <StackPanel>
+                        <DockPanel Margin="0,0,0,8">
+                          <TextBlock x:Name="t" DockPanel.Dock="Right" Text="{Binding Texto}" Foreground="{DynamicResource Secundario}"/>
+                          <TextBlock Text="{Binding Nome}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                        </DockPanel>
+                        <ProgressBar x:Name="p" Value="{Binding Percentagem, Mode=OneWay}" AutomationProperties.Name="{Binding Nome}"/>
+                        <TextBlock x:Name="a" Text="Resta pouco espaço neste disco." Style="{StaticResource EstadoLinha}" Visibility="Collapsed"/>
+                      </StackPanel>
+                    </Border>
+                    <DataTemplate.Triggers>
+                      <DataTrigger Binding="{Binding PoucoEspaco}" Value="True">
+                        <Setter TargetName="p" Property="Foreground" Value="{DynamicResource Aviso}"/>
+                        <Setter TargetName="a" Property="Visibility" Value="Visible"/>
+                      </DataTrigger>
+                    </DataTemplate.Triggers>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Border>
+
+            <DockPanel Margin="0,28,0,10">
+              <Button x:Name="BtVerificar" DockPanel.Dock="Right" Style="{StaticResource Principal}" Content="Verificar tudo"/>
+              <TextBlock Text="Manutenção" Style="{StaticResource Seccao}" Margin="0" VerticalAlignment="Center"/>
+            </DockPanel>
+            <Border Style="{StaticResource Painel}">
+              <StackPanel>
+                <DockPanel Margin="18,13">
+                  <Button x:Name="IrLimpeza" DockPanel.Dock="Right" Content="Abrir" AutomationProperties.Name="Abrir a Limpeza" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Limpeza" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="TxEstLimpeza" Style="{StaticResource Nota}" Text="Ainda não analisada."/>
+                  </StackPanel>
+                </DockPanel>
+                <Border Height="1" Background="{DynamicResource Linha}"/>
+                <DockPanel Margin="18,13">
+                  <Button x:Name="IrArranque" DockPanel.Dock="Right" Content="Abrir" AutomationProperties.Name="Abrir o Arranque" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Arranque" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="TxEstArranque" Style="{StaticResource Nota}" Text="A ler…"/>
+                  </StackPanel>
+                </DockPanel>
+                <Border Height="1" Background="{DynamicResource Linha}"/>
+                <DockPanel Margin="18,13">
+                  <Button x:Name="IrAtualizacoes" DockPanel.Dock="Right" Content="Abrir" AutomationProperties.Name="Abrir as Atualizações" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Atualizações" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="TxEstAtualizacoes" Style="{StaticResource Nota}" Text="Ainda não verificadas."/>
+                  </StackPanel>
+                </DockPanel>
+              </StackPanel>
+            </Border>
+            <TextBlock Style="{StaticResource Nota}" Margin="0,12,0,0" Text="Verificar só lê informações. Nada muda no PC sem a sua confirmação."/>
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="PgDesempenho" Style="{StaticResource Pagina}">
+          <StackPanel Margin="32,28,32,32" MaxWidth="860">
+            <TextBlock Text="Desempenho" Style="{StaticResource Titulo}"/>
+            <TextBlock Style="{StaticResource Introducao}" Text="O que o PC está a fazer agora e o que o pode tornar mais rápido."/>
+            <Border Style="{StaticResource Painel}" Padding="18,16" Margin="0,0,0,16">
+              <DockPanel>
+                <Grid Width="96" Height="96" Margin="0,0,20,0">
+                  <Ellipse Stroke="{DynamicResource Linha}" StrokeThickness="8"/>
+                  <Path x:Name="ArcoDesempenho" StrokeThickness="8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                  <TextBlock x:Name="TxPontosDesempenho" Text="…" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="30" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Grid>
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="Pontuação do PC, de 0 a 100" Style="{StaticResource Nota}"/>
+                  <TextBlock x:Name="TxNivelDesempenho" Text="A avaliar…" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2"/>
+                  <TextBlock x:Name="TxPorqueDesempenho" Style="{StaticResource Nota}"/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Painel}" Padding="18,14">
+                <StackPanel>
+                  <TextBlock Text="Processador" FontWeight="SemiBold"/>
+                  <TextBlock x:Name="TxCpu" Text="…" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="28" Margin="0,2,0,0"/>
+                  <TextBlock Text="em uso" Style="{StaticResource Nota}"/>
+                  <Canvas x:Name="GrCpu" Height="56" Margin="0,12,0,0" ClipToBounds="True"><Polyline x:Name="LnCpu" Stroke="{DynamicResource Acento}" StrokeThickness="2" StrokeLineJoin="Round"/></Canvas>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="2" Style="{StaticResource Painel}" Padding="18,14">
+                <StackPanel>
+                  <TextBlock Text="Memória" FontWeight="SemiBold"/>
+                  <TextBlock x:Name="TxMemoria" Text="…" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="28" Margin="0,2,0,0"/>
+                  <TextBlock x:Name="TxMemoriaTotal" Text="em uso" Style="{StaticResource Nota}"/>
+                  <Canvas x:Name="GrMemoria" Height="56" Margin="0,12,0,0" ClipToBounds="True"><Polyline x:Name="LnMemoria" Stroke="{DynamicResource Acento}" StrokeThickness="2" StrokeLineJoin="Round"/></Canvas>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <TextBlock Text="Último minuto, numa escala de 0 a 100%." Style="{StaticResource Nota}" Margin="0,8,0,24"/>
+
+            <TextBlock Text="Recomendações" Style="{StaticResource Seccao}"/>
+            <TextBlock x:Name="TxSemRecomendacoes" Text="Não há nada a baixar a pontuação." Visibility="Collapsed"/>
+            <Border x:Name="PnRecomendacoes" Style="{StaticResource Painel}" Visibility="Collapsed">
+              <ItemsControl x:Name="LsRecomendacoes">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Style="{StaticResource LinhaLista}">
+                      <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="{Binding Botao}" Margin="16,0,0,0" AutomationProperties.Name="{Binding NomeBotao}" Visibility="{Binding TemBotao, Converter={StaticResource Visivel}}"/>
+                        <StackPanel VerticalAlignment="Center">
+                          <TextBlock Text="{Binding Titulo}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                          <TextBlock Text="{Binding Texto}" Style="{StaticResource Nota}"/>
+                          <TextBlock Text="{Binding PontosTexto}" Style="{StaticResource EstadoLinha}"/>
+                        </StackPanel>
+                      </DockPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Border>
+
+            <TextBlock Text="Modo de energia" Style="{StaticResource Seccao}" Margin="0,28,0,10"/>
+            <StackPanel x:Name="PnModo" Orientation="Horizontal">
+              <RadioButton x:Name="MdPoupanca" Style="{StaticResource Escolha}" Content="Poupança"/>
+              <RadioButton x:Name="MdEquilibrado" Style="{StaticResource Escolha}" Content="Equilibrado"/>
+              <RadioButton x:Name="MdDesempenho" Style="{StaticResource Escolha}" Content="Melhor desempenho"/>
+            </StackPanel>
+            <TextBlock x:Name="TxModo" Style="{StaticResource Nota}" Margin="0,8,0,0" Text="O melhor desempenho gasta mais energia e pode aumentar o ruído das ventoinhas. Pode mudar quando quiser."/>
+
+            <TextBlock Text="Programas que usam mais memória" Style="{StaticResource Seccao}" Margin="0,28,0,10"/>
+            <Border Style="{StaticResource Painel}">
+              <ItemsControl x:Name="LsProcessos">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Style="{StaticResource LinhaLista}" Padding="18,8">
+                      <Grid MinHeight="34">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="80"/><ColumnDefinition Width="90"/><ColumnDefinition Width="130"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Nome}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Nome}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding CpuTexto}" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="{DynamicResource Secundario}" ToolTip="Processador"/>
+                        <TextBlock Grid.Column="2" Text="{Binding MemoriaTexto}" VerticalAlignment="Center" HorizontalAlignment="Right" FontWeight="SemiBold" ToolTip="Memória"/>
+                        <Button Grid.Column="3" Content="Fechar" HorizontalAlignment="Right" AutomationProperties.Name="{Binding NomeFechar}" Visibility="{Binding PodeFechar, Converter={StaticResource Visivel}}"/>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Border>
+            <TextBlock Style="{StaticResource Nota}" Margin="0,8,0,0" Text="Percentagem do processador e memória. Fechar equivale ao X da janela: o programa pode perguntar se quer guardar."/>
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="PgDiagnostico" Style="{StaticResource Pagina}">
+          <StackPanel Margin="32,28,32,32" MaxWidth="860">
+            <TextBlock Text="Diagnóstico" Style="{StaticResource Titulo}"/>
+            <TextBlock Style="{StaticResource Introducao}" Text="Descubra o que torna o PC lento. É tudo analisado aqui: nada é enviado para a internet."/>
+
+            <DockPanel Margin="0,0,0,10">
+              <Button x:Name="BtProblemas" DockPanel.Dock="Right" Content="Procurar problemas" Margin="16,0,0,0"/>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Problemas recentes" Style="{StaticResource Seccao}" Margin="0"/>
+                <TextBlock x:Name="TxProblemas" Style="{StaticResource Nota}" AutomationProperties.LiveSetting="Polite" Text="Procura erros e bloqueios dos últimos 14 dias nos registos do Windows."/>
+              </StackPanel>
+            </DockPanel>
+            <Border x:Name="PnProblemas" Style="{StaticResource Painel}" Visibility="Collapsed">
+              <ItemsControl x:Name="LsProblemas">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Style="{StaticResource LinhaLista}">
+                      <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="{Binding Botao}" Margin="16,0,0,0" AutomationProperties.Name="{Binding NomeBotao}" Visibility="{Binding TemBotao, Converter={StaticResource Visivel}}"/>
+                        <StackPanel>
+                          <TextBlock Text="{Binding Titulo}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                          <TextBlock Text="{Binding Texto}" Style="{StaticResource Nota}"/>
+                          <TextBlock Text="{Binding Etiqueta}" Style="{StaticResource EstadoLinha}"/>
+                        </StackPanel>
+                      </DockPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Border>
+            <WrapPanel Margin="0,12,0,0">
+              <Button x:Name="BtResolverTudo" Style="{StaticResource Principal}" Margin="0,0,8,0" Visibility="Collapsed"/>
+              <Button x:Name="BtAnular" Content="Anular correções" Visibility="Collapsed"/>
+            </WrapPanel>
+
+            <DockPanel Margin="0,32,0,10">
+              <Button x:Name="BtGravar" DockPanel.Dock="Right" Content="Gravar agora" Margin="16,0,0,0"/>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Gravar uma lentidão" Style="{StaticResource Seccao}" Margin="0"/>
+                <TextBlock x:Name="TxGravacao" Style="{StaticResource Nota}" Text="Comece a gravar e use o PC como quando fica lento. Para sozinho ao fim de 2 minutos."/>
+              </StackPanel>
+            </DockPanel>
+            <StackPanel x:Name="PnGravacao" Visibility="Collapsed">
+              <Border Style="{StaticResource Painel}" Margin="0,0,0,16">
+              <ItemsControl x:Name="LsConclusoes">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Style="{StaticResource LinhaLista}">
+                      <StackPanel>
+                        <TextBlock Text="{Binding Titulo}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Texto}" Style="{StaticResource Nota}"/>
+                        <TextBlock Text="{Binding Etiqueta}" Style="{StaticResource EstadoLinha}"/>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              </Border>
+              <Border Style="{StaticResource Painel}">
+                <ItemsControl x:Name="LsResumo">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Border Style="{StaticResource LinhaLista}" Padding="18,10">
+                        <Grid>
+                          <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                          <TextBlock Text="{Binding Rotulo}" Foreground="{DynamicResource Secundario}" TextWrapping="Wrap" Margin="0,0,12,0"/>
+                          <TextBlock Grid.Column="1" Text="{Binding Valor}" TextWrapping="Wrap"/>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Border>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="PgPC" Style="{StaticResource Pagina}">
+          <StackPanel Margin="32,28,32,32" MaxWidth="860">
+            <DockPanel>
+              <Button x:Name="BtCopiar" DockPanel.Dock="Right" Content="Copiar resumo" VerticalAlignment="Top" IsEnabled="False"/>
+              <TextBlock Text="O meu PC" Style="{StaticResource Titulo}"/>
+            </DockPanel>
+            <TextBlock x:Name="TxPC" Style="{StaticResource Introducao}" Text="A ler informações…"/>
+            <ItemsControl x:Name="LsGrupos">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Margin="0,0,0,24">
+                    <TextBlock Text="{Binding Titulo}" Style="{StaticResource Seccao}"/>
+                    <Border Style="{StaticResource Painel}">
+                      <ItemsControl ItemsSource="{Binding Linhas}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate>
+                            <Border Style="{StaticResource LinhaLista}" Padding="18,10">
+                              <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Rotulo}" Foreground="{DynamicResource Secundario}" TextWrapping="Wrap" Margin="0,0,12,0"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Valor}" TextWrapping="Wrap"/>
+                              </Grid>
+                            </Border>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </Border>
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+
+        <DockPanel x:Name="PgLimpeza" Visibility="Collapsed">
+          <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Linha}" BorderThickness="0,1,0,0" Padding="32,14">
+            <DockPanel MaxWidth="860">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="BtPararLimpeza" Content="Parar" Visibility="Collapsed"/>
+                <Button x:Name="BtAnalisar" Content="Analisar" Margin="8,0,0,0"/>
+                <Button x:Name="BtLimpar" Style="{StaticResource Principal}" Content="Limpar selecionados" Margin="8,0,0,0" IsEnabled="False"/>
+              </StackPanel>
+              <TextBlock x:Name="TxLimpeza" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,16,0" AutomationProperties.LiveSetting="Polite" Text="Analise para ver quanto pode libertar."/>
+            </DockPanel>
+          </Border>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="32,28,32,32" MaxWidth="860">
+              <TextBlock Text="Limpeza" Style="{StaticResource Titulo}"/>
+              <TextBlock Style="{StaticResource Introducao}" Text="Apaga ficheiros de que o PC já não precisa. Os seus documentos, fotografias e transferências não são tocados."/>
+              <Border x:Name="AvAdminLimpeza" Background="{DynamicResource AcentoSuave}" CornerRadius="8" Padding="18,12" Margin="0,0,0,16">
+                <DockPanel>
+                  <Button x:Name="BtAdminLimpeza" DockPanel.Dock="Right" Content="Reabrir como administrador" Margin="16,0,0,0"/>
+                  <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Text="Alguns itens do sistema só podem ser analisados e limpos com permissão de administrador."/>
+                </DockPanel>
+              </Border>
+              <ItemsControl x:Name="LsLimpeza">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel Margin="0,0,0,24">
+                      <DockPanel Margin="0,0,0,8">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Total}" Style="{StaticResource Nota}" VerticalAlignment="Bottom"/>
+                        <TextBlock Text="{Binding Nome}" Style="{StaticResource Seccao}" Margin="0"/>
+                      </DockPanel>
+                      <Border Style="{StaticResource Painel}">
+                        <ItemsControl ItemsSource="{Binding Itens}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                              <Border Style="{StaticResource LinhaLista}">
+                                <DockPanel>
+                                  <Button DockPanel.Dock="Right" Style="{StaticResource Discreto}" Content="&#xE712;" FontFamily="{StaticResource Icones}" Margin="8,0,-8,0" ToolTip="Ver detalhes" AutomationProperties.Name="{Binding NomeDetalhes}" IsEnabled="{Binding TemDetalhes}"/>
+                                  <CheckBox IsChecked="{Binding Marcado}" IsEnabled="{Binding Disponivel}" AutomationProperties.Name="{Binding Nome}" AutomationProperties.HelpText="{Binding Descricao}">
+                                    <DockPanel>
+                                      <TextBlock DockPanel.Dock="Right" Text="{Binding TamanhoTexto}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                                      <StackPanel>
+                                        <TextBlock Text="{Binding Nome}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding Descricao}" Style="{StaticResource Nota}"/>
+                                        <TextBlock Text="{Binding Estado}" Style="{StaticResource EstadoLinha}"/>
+                                      </StackPanel>
+                                    </DockPanel>
+                                  </CheckBox>
+                                </DockPanel>
+                              </Border>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </Border>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+
+        <ScrollViewer x:Name="PgArranque" Style="{StaticResource Pagina}">
+          <StackPanel Margin="32,28,32,32" MaxWidth="860">
+            <TextBlock Text="Arranque" Style="{StaticResource Titulo}"/>
+            <TextBlock Style="{StaticResource Introducao}" Text="Programas que abrem com o Windows. Desligar não desinstala nada: continua a poder abri-los e pode voltar a ligá-los aqui ou no Gestor de Tarefas."/>
+            <Border x:Name="AvAdminArranque" Background="{DynamicResource AcentoSuave}" CornerRadius="8" Padding="18,12" Margin="0,0,0,16">
+              <DockPanel>
+                <Button x:Name="BtAdminArranque" DockPanel.Dock="Right" Content="Reabrir como administrador" Margin="16,0,0,0"/>
+                <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Text="Os programas de todos os utilizadores só podem ser alterados com permissão de administrador."/>
+              </DockPanel>
+            </Border>
+            <Border Style="{StaticResource Painel}">
+              <ItemsControl x:Name="LsArranque">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Style="{StaticResource LinhaLista}">
+                      <DockPanel>
+                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Interruptor}" VerticalAlignment="Center" IsChecked="{Binding Ativo, Mode=OneWay}" IsEnabled="{Binding PodeAlterar, Mode=OneWay}" AutomationProperties.Name="{Binding NomeAcessivel}"/>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding EstadoTexto}" Style="{StaticResource Nota}" VerticalAlignment="Center" Margin="16,0,12,0"/>
+                        <Image Source="{Binding Icone}" Width="24" Height="24" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <StackPanel VerticalAlignment="Center">
+                          <TextBlock Text="{Binding Nome}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                          <TextBlock Text="{Binding Detalhe}" Style="{StaticResource Nota}"/>
+                        </StackPanel>
+                      </DockPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Border>
+            <TextBlock x:Name="TxArranqueVazio" Text="Nenhum programa abre com o Windows." Visibility="Collapsed"/>
+            <DockPanel Margin="0,16,0,0">
+              <Button x:Name="BtDefArranque" DockPanel.Dock="Right" Content="Abrir Definições do Windows" Margin="16,0,0,0"/>
+              <TextBlock Style="{StaticResource Nota}" VerticalAlignment="Center" Text="As aplicações da Microsoft Store não aparecem nesta lista e gerem-se nas Definições do Windows."/>
+            </DockPanel>
+          </StackPanel>
+        </ScrollViewer>
+
+        <DockPanel x:Name="PgAtualizacoes" Visibility="Collapsed">
+          <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Linha}" BorderThickness="0,1,0,0" Padding="32,14">
+            <DockPanel MaxWidth="860">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="BtPararAtualizar" Content="Parar depois deste" Visibility="Collapsed"/>
+                <Button x:Name="BtProcurar" Content="Procurar atualizações" Margin="8,0,0,0"/>
+                <Button x:Name="BtAtualizar" Style="{StaticResource Principal}" Content="Atualizar selecionados" Margin="8,0,0,0" IsEnabled="False"/>
+              </StackPanel>
+              <TextBlock x:Name="TxAtualizacoes" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,16,0" AutomationProperties.LiveSetting="Polite" Text="Ainda não verificadas."/>
+            </DockPanel>
+          </Border>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="32,28,32,32" MaxWidth="860">
+              <TextBlock Text="Atualizações" Style="{StaticResource Titulo}"/>
+              <TextBlock Style="{StaticResource Introducao}" Text="Versões novas dos programas que tem instalados, através do winget, o instalador oficial da Microsoft."/>
+              <Border x:Name="PnAtualizacoes" Style="{StaticResource Painel}" Visibility="Collapsed">
+                <ItemsControl x:Name="LsAtualizacoes">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Border Style="{StaticResource LinhaLista}">
+                        <CheckBox IsChecked="{Binding Marcado}" IsEnabled="{Binding Disponivel}" AutomationProperties.Name="{Binding Nome}" AutomationProperties.HelpText="{Binding Versoes}">
+                          <StackPanel>
+                            <TextBlock Text="{Binding Nome}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding Versoes}" Style="{StaticResource Nota}"/>
+                            <TextBlock Text="{Binding Estado}" Style="{StaticResource EstadoLinha}"/>
+                          </StackPanel>
+                        </CheckBox>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+
+        <DockPanel x:Name="PgFicheiros" Visibility="Collapsed">
+          <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Linha}" BorderThickness="0,1,0,0" Padding="32,14">
+            <DockPanel MaxWidth="860">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="BtPararFicheiros" Content="Parar" Visibility="Collapsed"/>
+                <Button x:Name="BtMarcarCopias" Content="Selecionar cópias" ToolTip="Seleciona todas menos a mais antiga de cada grupo" Margin="8,0,0,0" Visibility="Collapsed"/>
+                <Button x:Name="BtReciclar" Style="{StaticResource Principal}" Content="Enviar para a Reciclagem" Margin="8,0,0,0" IsEnabled="False"/>
+              </StackPanel>
+              <TextBlock x:Name="TxFicheiros" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,16,0" AutomationProperties.LiveSetting="Polite" Text="Escolha o que procurar."/>
+            </DockPanel>
+          </Border>
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="32,28,32,32" MaxWidth="860">
+              <TextBlock Text="Ficheiros" Style="{StaticResource Titulo}"/>
+              <TextBlock Style="{StaticResource Introducao}" Margin="0,4,0,16" Text="Encontre ficheiros grandes e cópias iguais. Nada vem selecionado, e o que escolher vai para a Reciclagem."/>
+              <WrapPanel Margin="0,0,0,2">
+                <Button x:Name="BtGrandes" Content="Procurar grandes" Margin="0,0,8,8"/>
+                <Button x:Name="BtDuplicados" Content="Procurar duplicados" Margin="0,0,8,8"/>
+                <Button x:Name="BtPasta" Content="Escolher pasta…" Margin="0,0,8,8"/>
+                <Button x:Name="BtPastasPessoais" Content="Usar pastas pessoais" Margin="0,0,8,8" Visibility="Collapsed"/>
+              </WrapPanel>
+              <TextBlock x:Name="TxPastas" Style="{StaticResource Nota}" Margin="0,0,0,18"/>
+              <Border x:Name="PnFicheiros" Style="{StaticResource Painel}" Visibility="Collapsed">
+                <ItemsControl x:Name="LsFicheiros">
+                  <ItemsControl.GroupStyle>
+                    <GroupStyle>
+                      <GroupStyle.ContainerStyle>
+                        <Style TargetType="GroupItem">
+                          <Setter Property="Focusable" Value="False"/>
+                          <Setter Property="Template">
+                            <Setter.Value>
+                              <ControlTemplate TargetType="GroupItem"><StackPanel><ContentPresenter/><ItemsPresenter/></StackPanel></ControlTemplate>
+                            </Setter.Value>
+                          </Setter>
+                        </Style>
+                      </GroupStyle.ContainerStyle>
+                      <GroupStyle.HeaderTemplate>
+                        <DataTemplate>
+                          <Border Background="{DynamicResource Barra}" Padding="18,8">
+                            <TextBlock Text="{Binding Name.Titulo}" FontSize="13" FontWeight="SemiBold"/>
+                          </Border>
+                        </DataTemplate>
+                      </GroupStyle.HeaderTemplate>
+                    </GroupStyle>
+                  </ItemsControl.GroupStyle>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Border Style="{StaticResource LinhaLista}">
+                        <DockPanel>
+                          <Button DockPanel.Dock="Right" Content="Mostrar" Margin="16,0,0,0" AutomationProperties.Name="{Binding NomeMostrar}"/>
+                          <CheckBox IsChecked="{Binding Marcado}" AutomationProperties.Name="{Binding Nome}" AutomationProperties.HelpText="{Binding Detalhe}">
+                            <DockPanel>
+                              <TextBlock DockPanel.Dock="Right" Text="{Binding TamanhoTexto}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                              <StackPanel>
+                                <TextBlock Text="{Binding Nome}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding Detalhe}" Style="{StaticResource Nota}"/>
+                              </StackPanel>
+                            </DockPanel>
+                          </CheckBox>
+                        </DockPanel>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+
+        <ScrollViewer x:Name="PgProgramas" Style="{StaticResource Pagina}">
+          <StackPanel Margin="32,28,32,32" MaxWidth="860">
+            <TextBlock Text="Programas" Style="{StaticResource Titulo}"/>
+            <TextBlock Style="{StaticResource Introducao}" Text="Desinstale o que já não usa, com o desinstalador de cada programa. As aplicações da Microsoft Store gerem-se nas Definições do Windows."/>
+            <DockPanel Margin="0,0,0,12">
+              <Button x:Name="BtLerProgramas" DockPanel.Dock="Right" Content="Atualizar lista" Margin="12,0,0,0"/>
+              <Grid>
+                <TextBox x:Name="CxProcurar" AutomationProperties.Name="Procurar programa"/>
+                <TextBlock x:Name="TxDicaProcurar" Text="Procurar programa" Foreground="{DynamicResource Secundario}" Margin="13,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+              </Grid>
+            </DockPanel>
+            <TextBlock x:Name="TxProgramas" Style="{StaticResource Nota}" Margin="0,0,0,8" AutomationProperties.LiveSetting="Polite"/>
+            <Border x:Name="PnProgramas" Style="{StaticResource Painel}">
+              <ItemsControl x:Name="LsProgramas">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Style="{StaticResource LinhaLista}">
+                      <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Desinstalar" Margin="16,0,0,0" AutomationProperties.Name="{Binding NomeDesinstalar}"/>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding TamanhoTexto}" VerticalAlignment="Center" Foreground="{DynamicResource Secundario}" Margin="16,0,0,0"/>
+                        <StackPanel VerticalAlignment="Center">
+                          <TextBlock Text="{Binding Nome}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                          <TextBlock Text="{Binding Detalhe}" Style="{StaticResource Nota}"/>
+                        </StackPanel>
+                      </DockPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="PgSistema" Style="{StaticResource Pagina}">
+          <StackPanel Margin="32,28,32,32" MaxWidth="860">
+            <TextBlock Text="Registo e sistema" Style="{StaticResource Titulo}"/>
+            <TextBlock Style="{StaticResource Introducao}" Text="Retire restos de programas antigos e reveja definições de segurança. Antes de mudar alguma coisa, o Zelo guarda o estado atual para poder voltar atrás."/>
+            <WrapPanel Margin="0,0,0,12">
+              <Button x:Name="BtVerSistema" Content="Verificar" Margin="0,0,8,8"/>
+              <Button x:Name="BtCorrigirSistema" Style="{StaticResource Principal}" Margin="0,0,8,8" Visibility="Collapsed"/>
+              <Button x:Name="BtAnularSistema" Content="Anular alterações" Margin="0,0,0,8" Visibility="Collapsed"/>
+            </WrapPanel>
+            <TextBlock x:Name="TxSistema" Style="{StaticResource Nota}" Margin="0,0,0,12" AutomationProperties.LiveSetting="Polite" Text="A verificação só lê informações."/>
+            <ItemsControl x:Name="LsSistema" Visibility="Collapsed">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Style="{StaticResource Painel}" Margin="0,0,0,10">
+                    <StackPanel>
+                      <DockPanel Margin="18,13">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Estado}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="16,0,0,0">
+                          <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                              <Setter Property="Foreground" Value="{DynamicResource Aviso}"/>
+                              <Style.Triggers><DataTrigger Binding="{Binding EmOrdem}" Value="True"><Setter Property="Foreground" Value="{DynamicResource Acento}"/></DataTrigger></Style.Triggers>
+                            </Style>
+                          </TextBlock.Style>
+                        </TextBlock>
+                        <StackPanel>
+                          <TextBlock Text="{Binding Nome}" FontSize="16" FontWeight="SemiBold"/>
+                          <TextBlock Text="{Binding Descricao}" Style="{StaticResource Nota}"/>
+                        </StackPanel>
+                      </DockPanel>
+                      <Border BorderBrush="{DynamicResource Linha}" BorderThickness="0,1,0,0" Visibility="{Binding TemItens, Converter={StaticResource Visivel}}">
+                        <ItemsControl ItemsSource="{Binding Itens}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                              <Border Style="{StaticResource LinhaLista}">
+                                <DockPanel>
+                                  <Button DockPanel.Dock="Right" Content="Ver lista" Margin="16,0,0,0" AutomationProperties.Name="{Binding NomeLista}" Visibility="{Binding TemLista, Converter={StaticResource Visivel}}"/>
+                                  <CheckBox IsChecked="{Binding Marcado}" IsEnabled="{Binding Corrigivel}" AutomationProperties.Name="{Binding Titulo}" AutomationProperties.HelpText="{Binding Texto}">
+                                    <StackPanel>
+                                      <TextBlock Text="{Binding Titulo}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                      <TextBlock Text="{Binding Texto}" Style="{StaticResource Nota}"/>
+                                      <TextBlock Text="{Binding Etiqueta}" Style="{StaticResource Nota}" FontWeight="SemiBold" Visibility="{Binding Opcional, Converter={StaticResource Visivel}}"/>
+                                    </StackPanel>
+                                  </CheckBox>
+                                </DockPanel>
+                              </Border>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </Border>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="PgReparacao" Style="{StaticResource Pagina}">
+          <StackPanel Margin="32,28,32,8" MaxWidth="860">
+            <TextBlock Text="Reparação" Style="{StaticResource Titulo}"/>
+            <TextBlock Style="{StaticResource Introducao}" Text="Ferramentas do próprio Windows para resolver problemas. O Windows pede permissão antes de cada uma."/>
+            <ItemsControl x:Name="LsReparacao">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Margin="0,0,0,24">
+                    <TextBlock Text="{Binding Nome}" Style="{StaticResource Seccao}" Margin="0"/>
+                    <TextBlock Text="{Binding Descricao}" Style="{StaticResource Nota}" Margin="0,2,0,10"/>
+                    <Border Style="{StaticResource Painel}">
+                      <ItemsControl ItemsSource="{Binding Itens}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate>
+                            <Border Style="{StaticResource LinhaLista}">
+                              <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="{Binding Botao}" Margin="8,0,0,0" AutomationProperties.Name="{Binding NomeBotao}"/>
+                                <Button DockPanel.Dock="Right" Tag="2" Content="{Binding Botao2}" Margin="16,0,0,0" AutomationProperties.Name="{Binding NomeBotao2}" Visibility="{Binding TemBotao2, Converter={StaticResource Visivel}}"/>
+                                <StackPanel Margin="0,0,8,0">
+                                  <TextBlock Text="{Binding Titulo}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                  <TextBlock Text="{Binding Texto}" Style="{StaticResource Nota}"/>
+                                  <TextBlock Text="{Binding Estado}" AutomationProperties.LiveSetting="Polite">
+                                    <TextBlock.Style>
+                                      <Style TargetType="TextBlock" BasedOn="{StaticResource EstadoLinha}">
+                                        <Setter Property="Foreground" Value="{DynamicResource Acento}"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Style.Triggers><DataTrigger Binding="{Binding Erro}" Value="True"><Setter Property="Foreground" Value="{DynamicResource Aviso}"/></DataTrigger></Style.Triggers>
+                                      </Style>
+                                    </TextBlock.Style>
+                                  </TextBlock>
+                                </StackPanel>
+                              </DockPanel>
+                            </Border>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </Border>
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="PgFirewall" Style="{StaticResource Pagina}">
+          <StackPanel Margin="32,28,32,8" MaxWidth="860">
+            <TextBlock Text="Firewall" Style="{StaticResource Titulo}"/>
+            <TextBlock Style="{StaticResource Introducao}" Text="Veja que programas aceitam ligações vindas de outros computadores. Desativar uma regra não a apaga: pode voltar a ativá-la."/>
+            <WrapPanel Margin="0,0,0,12">
+              <Button x:Name="BtLerFirewall" Content="Verificar" Margin="0,0,8,8"/>
+              <Button x:Name="BtDesativarRegras" Style="{StaticResource Principal}" Margin="0,0,8,8" Visibility="Collapsed"/>
+              <Button x:Name="BtAnularFirewall" Content="Voltar a ativar" Margin="0,0,0,8" Visibility="Collapsed"/>
+            </WrapPanel>
+            <TextBlock x:Name="TxFirewall" Style="{StaticResource Nota}" Margin="0,0,0,20" AutomationProperties.LiveSetting="Polite" Text="A verificação só lê informações."/>
+            <ItemsControl x:Name="LsFirewall">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Margin="0,0,0,24">
+                    <TextBlock Text="{Binding Nome}" Style="{StaticResource Seccao}" Margin="0"/>
+                    <TextBlock Text="{Binding Descricao}" Style="{StaticResource Nota}" Margin="0,2,0,10"/>
+                    <Border Style="{StaticResource Painel}">
+                      <ItemsControl ItemsSource="{Binding Itens}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate>
+                            <Border Style="{StaticResource LinhaLista}">
+                              <CheckBox IsChecked="{Binding Marcado}" AutomationProperties.Name="{Binding Nome}" AutomationProperties.HelpText="{Binding Detalhe}">
+                                <StackPanel>
+                                  <TextBlock Text="{Binding Nome}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                  <TextBlock Text="{Binding Detalhe}" Style="{StaticResource Nota}"/>
+                                  <TextBlock Text="{Binding Programa}" Style="{StaticResource Nota}"/>
+                                </StackPanel>
+                              </CheckBox>
+                            </Border>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </Border>
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="PgPrivacidade" Style="{StaticResource Pagina}">
+          <StackPanel Margin="32,28,32,32" MaxWidth="860">
+            <TextBlock Text="Privacidade" Style="{StaticResource Titulo}"/>
+            <TextBlock Style="{StaticResource Introducao}" Text="Reduza a publicidade e a recolha de dados na sua conta. Desligar uma proteção repõe o que estava antes. Algumas mudanças só se notam depois de terminar sessão."/>
+            <Border Style="{StaticResource Painel}">
+              <ItemsControl x:Name="LsPrivacidade">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Style="{StaticResource LinhaLista}">
+                      <DockPanel>
+                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Interruptor}" VerticalAlignment="Center" IsChecked="{Binding Ativa, Mode=OneWay}" AutomationProperties.Name="{Binding Nome}" AutomationProperties.HelpText="{Binding Descricao}"/>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding EstadoTexto}" Style="{StaticResource Nota}" VerticalAlignment="Center" Margin="16,0,12,0"/>
+                        <StackPanel>
+                          <TextBlock Text="{Binding Nome}" FontWeight="SemiBold"/>
+                          <TextBlock Text="{Binding Descricao}" Style="{StaticResource Nota}"/>
+                        </StackPanel>
+                      </DockPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="PgHistorico" Style="{StaticResource Pagina}">
+          <StackPanel Margin="32,28,32,32" MaxWidth="860">
+            <TextBlock Text="Histórico" Style="{StaticResource Titulo}"/>
+            <TextBlock x:Name="TxHistorico" Style="{StaticResource Introducao}"/>
+            <Border x:Name="PnHistorico" Style="{StaticResource Painel}">
+              <ItemsControl x:Name="LsHistorico">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Style="{StaticResource LinhaLista}">
+                      <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding DataTexto}" Style="{StaticResource Nota}" Margin="16,0,0,0"/>
+                        <StackPanel>
+                          <TextBlock Text="{Binding Tipo}" FontWeight="SemiBold"/>
+                          <TextBlock Text="{Binding Texto}" Style="{StaticResource Nota}"/>
+                        </StackPanel>
+                      </DockPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+
+    <Grid x:Name="Dialogo" Visibility="Collapsed" Background="#8C000000" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Contained">
+      <Border Style="{StaticResource Painel}" Width="440" Padding="24" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel>
+          <TextBlock x:Name="DgTitulo" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock x:Name="DgTexto" TextWrapping="Wrap" Margin="0,10,0,22" Foreground="{DynamicResource Secundario}"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="DgNao" Content="Cancelar"/>
+            <Button x:Name="DgSim" Style="{StaticResource Principal}" Margin="8,0,0,0"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>
