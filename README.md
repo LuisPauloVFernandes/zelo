@@ -1,6 +1,15 @@
 # Zelo
 
-Aplicação de manutenção do Windows, em português de Portugal. É um projeto próprio, escrito de raiz: não usa código, textos nem imagens do HUB Pro.
+O Zelo ajuda a cuidar do Windows: mostra o que está a tornar o PC lento, liberta espaço, repara problemas e revê a segurança e a privacidade. É gratuito, de código aberto e em português de Portugal.
+
+[**Transferir a versão mais recente**](https://github.com/LuisPauloVFernandes/zelo/releases/latest)
+
+![Página Limpeza do Zelo, com os itens que se podem limpar e o espaço que ocupam](docs/limpeza.png)
+
+- **Explica antes de agir.** Diz o que cada opção faz e o que se perde. A limpeza e as correções pedem sempre confirmação.
+- **Dá para voltar atrás.** As correções, as regras da firewall e as opções de privacidade podem ser anuladas. A limpeza não, e o Zelo avisa.
+- **Não recolhe dados.** Não tem conta, publicidade nem telemetria.
+- **Não promete milagres.** A pontuação só desce por problemas reais, e o Zelo diz quando uma limpeza não torna o PC mais rápido.
 
 ## Usar
 
@@ -79,4 +88,8 @@ O compilador do Windows só aceita C# 5: não use `$"..."`, `?.` nem outras novi
 | `instalador\Instalador.cs` | Instalador e desinstalador |
 | `testes\Testes.cs` | Testes |
 
-As páginas Ficheiros, Programas, Privacidade e Registo e sistema foram inspiradas nas funções do [Kudu](https://github.com/AdventDevInc/kudu) (MIT), sem usar o seu código.
+## Licença
+
+[MIT](LICENSE): pode usar, alterar e partilhar o Zelo, desde que mantenha o aviso de direitos de autor. É fornecido sem garantia.
+
+Várias páginas foram inspiradas nas funções do [Kudu](https://github.com/AdventDevInc/kudu) (também MIT), sem usar o seu código.
