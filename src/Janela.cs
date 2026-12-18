@@ -353,8 +353,10 @@ namespace Zelo
             Texto("TxEstAtualizacoes", "A procurar atualizações…");
             try
             {
-                MostrarAtualizacoes(await Winget.Procurar());
-                t = atualizacoes.Count == 0 ? "Não há atualizações no winget." : Formato.Contagem(atualizacoes.Count, "atualização disponível.", "atualizações disponíveis.");
+                MostrarAtualizacoes(await Winget.Procurar(armazem.SemWinget));
+                int n = atualizacoes.Count(i => i.Disponivel);
+                t = n == 0 ? "Não há atualizações para instalar pelo winget." : Formato.Contagem(n, "atualização disponível.", "atualizações disponíveis.");
+                if (n < atualizacoes.Count) t += " Os programas sem caixa ativa atualizam-se sozinhos ou no próprio programa.";
             }
             catch (ErroWinget e) { t = e.Message; }
             aAtualizar = false;
@@ -401,6 +403,13 @@ namespace Zelo
                         i.Marcado = false;
                         i.Disponivel = false;
                         armazem.Registar("Atualização", i.Nome + ": " + i.VersaoAtual + " para " + i.VersaoNova);
+                    }
+                    else if (Winget.SoNoPrograma(codigo))
+                    {
+                        // Não vale a pena tentar de novo nem contar como atualização em falta.
+                        i.Marcado = false;
+                        i.Disponivel = false;
+                        armazem.JuntarSemWinget(i.Id);
                     }
                 }
                 catch (ErroWinget e) { i.Estado = e.Message; }

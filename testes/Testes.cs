@@ -352,6 +352,15 @@ namespace Zelo
 
         static void TabelaWinget()
         {
+            var r = Winget.Interpretar(Tabela.Replace("Empresa.Programa  ", "Microsoft.Edge    "), new HashSet<string> { "Outra.App+x_64" });
+            Igual(Winget.AtualizaSozinho + "|" + Winget.NoProprioPrograma, r[0].Estado + "|" + r[1].Estado, "winget: Edge e programas recusados ficam por atualizar no próprio programa");
+            Verificar(!r[0].Disponivel && !r[0].Marcado && !r[1].Disponivel, "winget: esses não contam como atualização em falta");
+            Verificar(Winget.SoNoPrograma(unchecked((int)0x8A15008E)) && !Winget.SoNoPrograma(unchecked((int)0x8A150107)) && Winget.Explicar(unchecked((int)0x8A15008E)).Contains("próprio programa"), "winget: 0x8A15008E explicado e não volta a ser proposto");
+            var a = new Armazem(Path.Combine(Path.GetTempPath(), "ZeloTestes-" + Guid.NewGuid().ToString("N")));
+            a.JuntarSemWinget("Microsoft.Edge");
+            a.JuntarSemWinget("Microsoft.Edge");
+            a.JuntarSemWinget("mau id");
+            Igual("Microsoft.Edge", string.Join(",", a.SemWinget), "winget: lembra os programas recusados, sem repetir nem aceitar lixo");
             var l = Winget.Interpretar(Tabela);
             Igual(3, l.Count, "tabela do winget: número de linhas, sem rodapé");
             Igual("Programa de Teste|Empresa.Programa|1.0.0|1.2.0", l[0].Nome + "|" + l[0].Id + "|" + l[0].VersaoAtual + "|" + l[0].VersaoNova, "tabela do winget: colunas");

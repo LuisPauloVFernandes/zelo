@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Security.Principal;
 using System.Text;
@@ -92,6 +93,27 @@ namespace Zelo
 
         string FicheiroHistorico { get { return Path.Combine(pasta, "historico.txt"); } }
         string FicheiroTema { get { return Path.Combine(pasta, "tema.txt"); } }
+        string FicheiroSemWinget { get { return Path.Combine(pasta, "sem-winget.txt"); } }
+
+        /// <summary>Programas que o winget recusou atualizar, para não voltarem a ser propostos.</summary>
+        public HashSet<string> SemWinget
+        {
+            get
+            {
+                try { return new HashSet<string>(File.Exists(FicheiroSemWinget) ? File.ReadAllLines(FicheiroSemWinget).Select(l => l.Trim()).Where(Winget.IdValido) : new string[0], StringComparer.OrdinalIgnoreCase); }
+                catch (IOException) { return new HashSet<string>(StringComparer.OrdinalIgnoreCase); }
+                catch (UnauthorizedAccessException) { return new HashSet<string>(StringComparer.OrdinalIgnoreCase); }
+            }
+        }
+
+        public void JuntarSemWinget(string id)
+        {
+            var l = SemWinget;
+            if (!Winget.IdValido(id) || !l.Add(id)) return;
+            try { Directory.CreateDirectory(pasta); File.WriteAllLines(FicheiroSemWinget, l.OrderBy(x => x)); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
 
         static string Limpo(string s)
         {
